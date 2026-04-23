@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pola figur</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header><h2>Pola figur płaskich</h2></header>
+    <main>
+        <nav><h3>Menu</h3>
+        <ul>
+           <li><a href=" index.html ">Prostokąt i trójkąt</a></li>
+           <li><a href="kolo.html">Okrąg i koło</a></li>
+        </ul></nav>
+        <section>
+            <img id="fig" src="1d.bmp" alt="Figura">
+            <br>
+            <img  src="1m.bmp" alt="Wybierz trójkąt"   class="wyb" onclick="zmien1()">
+            <img  src="2m.bmp" alt="Wybierz prostokąt" class="wyb" onclick="zmien2()">
+        </section>
+        <aside>
+            <h3>Pole prostokąta / pole trójkąta</h3>
+            <form>
+                <label for="ed">Bok prostokąta / podstawa trójkąta:</label>
+                <br>
+                <input type="number" id="ed" name="ed" step="1">
+                <br>
+                <label for="db">Drugi bok prostokąta / wysokość trójkąta:</label>
+                <br>
+                <input type="number" id="db" name="db" step="1">
+                <br><br> 
+                <button type="submit" onclick="pole(event)">Oblicz</button>
+            </form>
+            <br>
+            <p id="wynik"></p>
+        </aside>
+    </main>
+    <footer>Autor:Dmytro Shymanskyi 2Tp</footer>
+</body>
+<script>
+    function zmien1(){
+        document.getElementById("fig").src = "1d.bmp";
+    }
+    function zmien2(){
+        document.getElementById("fig").src = "2d.bmp";
+    }
+
+   function pole(event){
+        event.preventDefault(); 
+
+        let a = parseFloat(document.getElementById("ed").value);
+        let b = parseFloat(document.getElementById("db").value);
+        let wynik;
+        let img = document.getElementById("fig").src;
+
+        if (img.includes("2d.bmp")) {
+            
+            wynik = a * b;
+        } else {
+            
+            wynik = (a * b) / 2;
+        }
+
+        document.getElementById("wynik").innerHTML = "Pole wynosi: " + wynik;
+    }
+</script>
+</html>
